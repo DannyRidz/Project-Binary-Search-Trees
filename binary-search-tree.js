@@ -300,16 +300,68 @@ class Tree {
   }
 }
 
-const testTree = new Tree([1, 2, 3, 4, 5, 6, 7]);
+function createRandomArray(length, maximumValue) {
+  return Array.from({ length }, () => {
+    return Math.floor(Math.random() * maximumValue);
+  });
+}
 
-testTree.insert(8);
-testTree.insert(9);
-testTree.insert(10);
+function printTraversals(tree) {
+  const levelOrderValues = [];
+  const preOrderValues = [];
+  const postOrderValues = [];
+  const inOrderValues = [];
 
-console.log("Before rebalancing:", testTree.isBalanced());
-prettyPrint(testTree.root);
+  tree.levelOrderForEach((value) => {
+    levelOrderValues.push(value);
+  });
 
-testTree.rebalance();
+  tree.preOrderForEach((value) => {
+    preOrderValues.push(value);
+  });
 
-console.log("After rebalancing:", testTree.isBalanced());
-prettyPrint(testTree.root);
+  tree.postOrderForEach((value) => {
+    postOrderValues.push(value);
+  });
+
+  tree.inOrderForEach((value) => {
+    inOrderValues.push(value);
+  });
+
+  console.log("Level order:", levelOrderValues);
+  console.log("Pre order:", preOrderValues);
+  console.log("Post order:", postOrderValues);
+  console.log("In order:", inOrderValues);
+}
+
+const randomNumbers = createRandomArray(15, 100);
+const tree = new Tree(randomNumbers);
+
+console.log("Starting array:", randomNumbers);
+console.log("Starting tree:");
+prettyPrint(tree.root);
+
+console.log("Is the starting tree balanced?", tree.isBalanced());
+printTraversals(tree);
+
+tree.insert(101);
+tree.insert(102);
+tree.insert(103);
+tree.insert(104);
+tree.insert(105);
+tree.insert(106);
+tree.insert(107);
+tree.insert(108);
+tree.insert(109);
+tree.insert(110);
+
+console.log("Tree after inserting values greater than 100:");
+prettyPrint(tree.root);
+console.log("Is the tree now balanced?", tree.isBalanced());
+
+tree.rebalance();
+
+console.log("Tree after rebalancing:");
+prettyPrint(tree.root);
+console.log("Is the rebalanced tree balanced?", tree.isBalanced());
+printTraversals(tree);
