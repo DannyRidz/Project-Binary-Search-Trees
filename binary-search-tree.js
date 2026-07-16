@@ -93,17 +93,64 @@ class Tree {
       }
     }
   }
+
+  deleteItem(value) {
+    const deleteNode = (node, targetValue) => {
+      if (node === null) {
+        return null;
+      }
+
+      if (targetValue < node.data) {
+        node.left = deleteNode(node.left, targetValue);
+        return node;
+      }
+
+      if (targetValue > node.data) {
+        node.right = deleteNode(node.right, targetValue);
+        return node;
+      }
+
+      if (node.left === null) {
+        return node.right;
+      }
+
+      if (node.right === null) {
+        return node.left;
+      }
+
+      let successor = node.right;
+
+      while (successor.left !== null) {
+        successor = successor.left;
+      }
+
+      node.data = successor.data;
+      node.right = deleteNode(node.right, successor.data);
+
+      return node;
+    };
+
+    this.root = deleteNode(this.root, value);
+  }
 }
 
-const testTree = new Tree([1, 7, 4, 7, 3, 1, 5]);
+const testTree = new Tree([1, 2, 3, 4, 5, 6, 7]);
 
-console.log("Before inserting 6:");
+console.log("Original tree:");
 prettyPrint(testTree.root);
 
-testTree.insert(6);
-testTree.insert(5);
-
-console.log("After inserting 6 and attempting to insert duplicate 5:");
+testTree.deleteItem(1);
+console.log("After deleting leaf node 1:");
 prettyPrint(testTree.root);
 
-console.log("Does it include 6?", testTree.includes(6));
+testTree.deleteItem(2);
+console.log("After deleting node 2, which has one child:");
+prettyPrint(testTree.root);
+
+testTree.deleteItem(4);
+console.log("After deleting root 4, which has two children:");
+prettyPrint(testTree.root);
+
+console.log("Includes 1?", testTree.includes(1));
+console.log("Includes 2?", testTree.includes(2));
+console.log("Includes 4?", testTree.includes(4));
