@@ -194,13 +194,31 @@ class Tree {
 
     traverse(this.root);
   }
+
+  postOrderForEach(callback) {
+    if (typeof callback !== "function") {
+      throw new Error("A callback function is required.");
+    }
+
+    const traverse = (node) => {
+      if (node === null) {
+        return;
+      }
+
+      traverse(node.left);
+      traverse(node.right);
+      callback(node.data);
+    };
+
+    traverse(this.root);
+  }
 }
 
 const testTree = new Tree([1, 2, 3, 4, 5, 6, 7]);
-const preOrderValues = [];
+const postOrderValues = [];
 
-testTree.preOrderForEach((value) => {
-  preOrderValues.push(value);
+testTree.postOrderForEach((value) => {
+  postOrderValues.push(value);
 });
 
-console.log("Pre order:", preOrderValues);
+console.log("Post order:", postOrderValues);
