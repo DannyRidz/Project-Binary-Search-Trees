@@ -262,11 +262,41 @@ class Tree {
 
     return undefined;
   }
+
+  isBalanced() {
+    const checkBalance = (node) => {
+      if (node === null) {
+        return {
+          balanced: true,
+          height: -1,
+        };
+      }
+
+      const leftResult = checkBalance(node.left);
+      const rightResult = checkBalance(node.right);
+
+      const heightDifference = Math.abs(leftResult.height - rightResult.height);
+
+      const balanced =
+        leftResult.balanced && rightResult.balanced && heightDifference <= 1;
+
+      return {
+        balanced,
+        height: 1 + Math.max(leftResult.height, rightResult.height),
+      };
+    };
+
+    return checkBalance(this.root).balanced;
+  }
 }
 
 const testTree = new Tree([1, 2, 3, 4, 5, 6, 7]);
 
-console.log("Depth of root 4:", testTree.depth(4));
-console.log("Depth of node 2:", testTree.depth(2));
-console.log("Depth of leaf 1:", testTree.depth(1));
-console.log("Depth of missing value 99:", testTree.depth(99));
+console.log("Initially balanced?", testTree.isBalanced());
+
+testTree.insert(8);
+testTree.insert(9);
+testTree.insert(10);
+
+prettyPrint(testTree.root);
+console.log("Balanced after inserting 8, 9, and 10?", testTree.isBalanced());
