@@ -6,5 +6,15 @@ class Node {
   }
 }
 
-const testNode = new Node(10);
-console.log(testNode);
+class Tree {
+  constructor(array) {
+    this.root = this.buildTree(array);
+  }
+
+  buildTree(array) {
+    return null;
+  }
+}
+
+const testTree = new Tree([1, 2, 3]);
+console.log(testTree);
