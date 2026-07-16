@@ -212,13 +212,40 @@ class Tree {
 
     traverse(this.root);
   }
+
+  height(value) {
+    let currentNode = this.root;
+
+    while (currentNode !== null && currentNode.data !== value) {
+      if (value < currentNode.data) {
+        currentNode = currentNode.left;
+      } else {
+        currentNode = currentNode.right;
+      }
+    }
+
+    if (currentNode === null) {
+      return undefined;
+    }
+
+    const calculateHeight = (node) => {
+      if (node === null) {
+        return -1;
+      }
+
+      const leftHeight = calculateHeight(node.left);
+      const rightHeight = calculateHeight(node.right);
+
+      return 1 + Math.max(leftHeight, rightHeight);
+    };
+
+    return calculateHeight(currentNode);
+  }
 }
 
 const testTree = new Tree([1, 2, 3, 4, 5, 6, 7]);
-const postOrderValues = [];
 
-testTree.postOrderForEach((value) => {
-  postOrderValues.push(value);
-});
-
-console.log("Post order:", postOrderValues);
+console.log("Height of root 4:", testTree.height(4));
+console.log("Height of node 2:", testTree.height(2));
+console.log("Height of leaf 1:", testTree.height(1));
+console.log("Height of missing value 99:", testTree.height(99));
