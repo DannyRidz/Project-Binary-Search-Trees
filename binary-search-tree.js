@@ -241,11 +241,32 @@ class Tree {
 
     return calculateHeight(currentNode);
   }
+
+  depth(value) {
+    let currentNode = this.root;
+    let currentDepth = 0;
+
+    while (currentNode !== null) {
+      if (value === currentNode.data) {
+        return currentDepth;
+      }
+
+      if (value < currentNode.data) {
+        currentNode = currentNode.left;
+      } else {
+        currentNode = currentNode.right;
+      }
+
+      currentDepth += 1;
+    }
+
+    return undefined;
+  }
 }
 
 const testTree = new Tree([1, 2, 3, 4, 5, 6, 7]);
 
-console.log("Height of root 4:", testTree.height(4));
-console.log("Height of node 2:", testTree.height(2));
-console.log("Height of leaf 1:", testTree.height(1));
-console.log("Height of missing value 99:", testTree.height(99));
+console.log("Depth of root 4:", testTree.depth(4));
+console.log("Depth of node 2:", testTree.depth(2));
+console.log("Depth of leaf 1:", testTree.depth(1));
+console.log("Depth of missing value 99:", testTree.depth(99));
