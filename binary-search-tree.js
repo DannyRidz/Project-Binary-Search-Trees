@@ -12,9 +12,12 @@ class Tree {
   }
 
   buildTree(array) {
+    const sortedArray = [...new Set(array)].sort((a, b) => a - b);
+
+    console.log(sortedArray);
     return null;
   }
 }
 
-const testTree = new Tree([1, 2, 3]);
+const testTree = new Tree([1, 7, 4, 7, 3, 1, 5]);
 console.log(testTree);
