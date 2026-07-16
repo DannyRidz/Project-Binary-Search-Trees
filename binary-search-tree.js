@@ -288,15 +288,28 @@ class Tree {
 
     return checkBalance(this.root).balanced;
   }
+
+  rebalance() {
+    const sortedValues = [];
+
+    this.inOrderForEach((value) => {
+      sortedValues.push(value);
+    });
+
+    this.root = this.buildTree(sortedValues);
+  }
 }
 
 const testTree = new Tree([1, 2, 3, 4, 5, 6, 7]);
-
-console.log("Initially balanced?", testTree.isBalanced());
 
 testTree.insert(8);
 testTree.insert(9);
 testTree.insert(10);
 
+console.log("Before rebalancing:", testTree.isBalanced());
 prettyPrint(testTree.root);
-console.log("Balanced after inserting 8, 9, and 10?", testTree.isBalanced());
+
+testTree.rebalance();
+
+console.log("After rebalancing:", testTree.isBalanced());
+prettyPrint(testTree.root);
