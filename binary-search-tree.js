@@ -60,11 +60,50 @@ class Tree {
 
     return false;
   }
+
+  insert(value) {
+    const newNode = new Node(value);
+
+    if (this.root === null) {
+      this.root = newNode;
+      return;
+    }
+
+    let currentNode = this.root;
+
+    while (true) {
+      if (value === currentNode.data) {
+        return;
+      }
+
+      if (value < currentNode.data) {
+        if (currentNode.left === null) {
+          currentNode.left = newNode;
+          return;
+        }
+
+        currentNode = currentNode.left;
+      } else {
+        if (currentNode.right === null) {
+          currentNode.right = newNode;
+          return;
+        }
+
+        currentNode = currentNode.right;
+      }
+    }
+  }
 }
 
 const testTree = new Tree([1, 7, 4, 7, 3, 1, 5]);
 
+console.log("Before inserting 6:");
 prettyPrint(testTree.root);
 
-console.log("Does it include 5?", testTree.includes(5));
-console.log("Does it include 10?", testTree.includes(10));
+testTree.insert(6);
+testTree.insert(5);
+
+console.log("After inserting 6 and attempting to insert duplicate 5:");
+prettyPrint(testTree.root);
+
+console.log("Does it include 6?", testTree.includes(6));
