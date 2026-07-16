@@ -132,25 +132,57 @@ class Tree {
 
     this.root = deleteNode(this.root, value);
   }
+
+  levelOrderForEach(callback) {
+    if (typeof callback !== "function") {
+      throw new Error("A callback function is required.");
+    }
+
+    if (this.root === null) {
+      return;
+    }
+
+    const queue = [this.root];
+
+    while (queue.length > 0) {
+      const currentNode = queue.shift();
+
+      callback(currentNode.data);
+
+      if (currentNode.left !== null) {
+        queue.push(currentNode.left);
+      }
+
+      if (currentNode.right !== null) {
+        queue.push(currentNode.right);
+      }
+    }
+  }
+
+  inOrderForEach(callback) {
+    if (typeof callback !== "function") {
+      throw new Error("A callback function is required.");
+    }
+
+    const traverse = (node) => {
+      if (node === null) {
+        return;
+      }
+
+      traverse(node.left);
+      callback(node.data);
+      traverse(node.right);
+    };
+
+    traverse(this.root);
+  }
 }
 
 const testTree = new Tree([1, 2, 3, 4, 5, 6, 7]);
+const inOrderValues = [];
 
-console.log("Original tree:");
-prettyPrint(testTree.root);
+testTree.inOrderForEach((value) => {
+  inOrderValues.push(value);
+});
 
-testTree.deleteItem(1);
-console.log("After deleting leaf node 1:");
-prettyPrint(testTree.root);
-
-testTree.deleteItem(2);
-console.log("After deleting node 2, which has one child:");
-prettyPrint(testTree.root);
-
-testTree.deleteItem(4);
-console.log("After deleting root 4, which has two children:");
-prettyPrint(testTree.root);
-
-console.log("Includes 1?", testTree.includes(1));
-console.log("Includes 2?", testTree.includes(2));
-console.log("Includes 4?", testTree.includes(4));
+console.log("In order:", inOrderValues);
