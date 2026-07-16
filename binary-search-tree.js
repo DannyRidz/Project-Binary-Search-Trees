@@ -176,13 +176,31 @@ class Tree {
 
     traverse(this.root);
   }
+
+  preOrderForEach(callback) {
+    if (typeof callback !== "function") {
+      throw new Error("A callback function is required.");
+    }
+
+    const traverse = (node) => {
+      if (node === null) {
+        return;
+      }
+
+      callback(node.data);
+      traverse(node.left);
+      traverse(node.right);
+    };
+
+    traverse(this.root);
+  }
 }
 
 const testTree = new Tree([1, 2, 3, 4, 5, 6, 7]);
-const inOrderValues = [];
+const preOrderValues = [];
 
-testTree.inOrderForEach((value) => {
-  inOrderValues.push(value);
+testTree.preOrderForEach((value) => {
+  preOrderValues.push(value);
 });
 
-console.log("In order:", inOrderValues);
+console.log("Pre order:", preOrderValues);
